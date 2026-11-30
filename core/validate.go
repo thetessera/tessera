@@ -2,19 +2,15 @@ package core
 
 import (
 	"fmt"
-	"regexp"
 	"sort"
 )
 
 // Issue is one problem found in a page.
 type Issue struct {
-	Path    string // where: "root.slots.content[1]"
-	Code    string // what, for programs: "unknown_block"
-	Message string // what, for people
+	Path    string `json:"path"`    // where: "root.slots.content[1]"
+	Code    string `json:"code"`    // what, for programs: "unknown_block"
+	Message string `json:"message"` // what, for people
 }
-
-// idPattern is the allowed shape of a block id.
-var idPattern = regexp.MustCompile(`^[A-Za-z0-9_-]{1,64}$`)
 
 // Validate checks a page against the schema and returns every problem found.
 // An empty result means the page is valid.
@@ -134,7 +130,7 @@ func (v *validator) slot(path, name string, def Slot, children []Node, depth int
 
 // id checks the shape of a block id and that no other block has it.
 func (v *validator) id(path, id string) {
-	if !idPattern.MatchString(id) {
+	if !validID(id) {
 		v.add(path, "invalid_id",
 			fmt.Sprintf("id %q must be 1-64 characters of A-Z a-z 0-9 _ -", id))
 		return
@@ -145,6 +141,24 @@ func (v *validator) id(path, id string) {
 		return
 	}
 	v.ids[id] = path
+}
+
+// validID reports whether id is 1-64 characters of A-Z a-z 0-9 _ -.
+// It is a plain loop, not a regular expression: the regexp package is large
+// and does not run under TinyGo, which builds the browser version.
+func validID(id string) bool {
+	if len(id) < 1 || len(id) > 64 {
+		return false
+	}
+	for i := 0; i < len(id); i++ {
+		c := id[i]
+		letter := c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z'
+		digit := c >= '0' && c <= '9'
+		if !letter && !digit && c != '_' && c != '-' {
+			return false
+		}
+	}
+	return true
 }
 
 // sortedKeys returns the keys of a map in a fixed order, so that the same
