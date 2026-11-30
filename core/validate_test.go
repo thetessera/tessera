@@ -2,6 +2,7 @@ package core
 
 import (
 	"os"
+	"strings"
 	"testing"
 )
 
@@ -173,9 +174,13 @@ func TestValidateStructure(t *testing.T) {
 			page(`{"id":"a","type":"note","slots":{"extra":[]}}`),
 			[]want{{"unknown_slot", "root.slots.main[0].slots.extra"}},
 		},
-		"empty id":    {page(note("")), []want{{"invalid_id", "root.slots.main[0]"}}},
-		"bad id":      {page(note("a b")), []want{{"invalid_id", "root.slots.main[0]"}}},
-		"unknown key": {page(`{"id":"a","type":"note","style":"x"}`), []want{{"invalid_json", ""}}},
+		"empty id":     {page(note("")), []want{{"invalid_id", "root.slots.main[0]"}}},
+		"bad id":       {page(note("a b")), []want{{"invalid_id", "root.slots.main[0]"}}},
+		"id not latin": {page(note("имя")), []want{{"invalid_id", "root.slots.main[0]"}}},
+		"id too long":  {page(note(strings.Repeat("a", 65))), []want{{"invalid_id", "root.slots.main[0]"}}},
+		"id of 64":     {page(note(strings.Repeat("a", 64))), nil},
+		"id all kinds": {page(note("aZ09_-")), nil},
+		"unknown key":  {page(`{"id":"a","type":"note","style":"x"}`), []want{{"invalid_json", ""}}},
 	}
 
 	for name, c := range cases {
