@@ -94,7 +94,7 @@ func checkIssues(t *testing.T, got []Issue, wants []want) {
 	}
 }
 
-// Structure problems from examples/profile/invalid.
+// Pages from examples/profile/invalid: each has one thing wrong.
 func TestValidateInvalidExamples(t *testing.T) {
 	cases := map[string][]want{
 		"duplicate-header": {
@@ -103,6 +103,14 @@ func TestValidateInvalidExamples(t *testing.T) {
 		},
 		"header-not-first": {{"block_not_first", "root.slots.content[1]"}},
 		"duplicate-id":     {{"duplicate_id", "root.slots.content[2]"}},
+
+		"unknown-prop":          {{"unknown_prop", "root.slots.content[0].props.style"}},
+		"missing-required-prop": {{"missing_prop", "root.slots.content[0].props.name"}},
+		"string-too-long":       {{"string_too_long", "root.slots.content[0].props.name"}},
+		"javascript-url":        {{"url_protocol_not_allowed", "root.slots.content[1].props.items[0].href"}},
+		"image-host-not-allowed": {
+			{"url_host_not_allowed", "root.slots.content[0].props.avatar.src"},
+		},
 	}
 
 	s := loadExampleSchema(t)
