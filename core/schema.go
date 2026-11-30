@@ -142,7 +142,19 @@ func (s *Schema) checkBlock(path string, b Block) error {
 
 func (s *Schema) checkProp(path string, p Prop) error {
 	switch p.Type {
-	case "string", "richtext":
+	case "string":
+	case "richtext":
+		if len(p.Nodes) == 0 {
+			return fmt.Errorf("%s: richtext requires nodes", path)
+		}
+		for _, node := range p.Nodes {
+			if node != "paragraph" {
+				return fmt.Errorf("%s: unknown node type %q", path, node)
+			}
+		}
+		if p.Links != nil && len(p.Links.Protocols) == 0 {
+			return fmt.Errorf("%s: links requires protocols", path)
+		}
 	case "url":
 		if len(p.Protocols) == 0 {
 			return fmt.Errorf("%s: url requires protocols", path)

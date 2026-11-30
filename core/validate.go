@@ -63,9 +63,10 @@ func (v *validator) add(path, code, message string) {
 	v.issues = append(v.issues, Issue{Path: path, Code: code, Message: message})
 }
 
-// node checks the slots of one node: the root or a block.
+// node checks the props and the slots of one node: the root or a block.
 // depth is how deep the node is: 0 for the root, 1 for its blocks.
 func (v *validator) node(path string, def Block, node Node, depth int) {
+	v.fields(path+".props", def.Props, node.Props)
 	for _, slotName := range sortedKeys(node.Slots) {
 		if _, ok := def.Slots[slotName]; !ok {
 			v.add(path+".slots."+slotName, "unknown_slot",
