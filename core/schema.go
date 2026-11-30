@@ -123,9 +123,12 @@ func (s *Schema) check() error {
 
 func (s *Schema) checkBlock(path string, b Block) error {
 	for slotName, slot := range b.Slots {
-		for blockType := range slot.Allow {
+		for blockType, rule := range slot.Allow {
 			if _, ok := s.Blocks[blockType]; !ok {
 				return fmt.Errorf("%s.slots.%s.allow: unknown block %q", path, slotName, blockType)
+			}
+			if rule.Position != "" && rule.Position != "first" {
+				return fmt.Errorf("%s.slots.%s.allow.%s: unknown position %q", path, slotName, blockType, rule.Position)
 			}
 		}
 	}
