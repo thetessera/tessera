@@ -1,8 +1,9 @@
 import { defineComponent, h, type PropType, type VNodeChild } from 'vue'
 import type { RichText, TextRun } from '@tessera/core'
 
-// Which HTML tag draws each mark. Marks not listed here are drawn as plain text.
-const markTags: Record<string, string> = { bold: 'strong', italic: 'em' }
+import { markTags } from './richtextDom.js'
+
+// Marks without a tag in markTags are drawn as plain text.
 
 /**
  * Draws a richtext prop: <TesseraRichText :value="body" />

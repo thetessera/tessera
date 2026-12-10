@@ -118,13 +118,27 @@ test('lists add and remove items', async () => {
   assert.deepEqual(items().map((item) => item.label), ['GitHub', 'Email', undefined])
 })
 
-test('rich text keeps formatting in paragraphs that did not change', async () => {
+test('rich text: the area shows the formatting, typing keeps it, undo rewrites the area', async () => {
   const { wrapper, state } = await editor()
   await select(wrapper, 'p2x8v5n1')
-  const area = wrapper.get('textarea')
-  const [first] = area.element.value.split('\n\n')
-  await area.setValue(`${first}\n\nA new second paragraph.`)
-  const body = state.page.value.root.slots.content[1].props.body
-  assert.deepEqual(body[0], page.root.slots.content[1].props.body[0]) // bold kept
-  assert.deepEqual(body[1], { type: 'paragraph', children: [{ text: 'A new second paragraph.' }] })
+  const area = wrapper.get('.tessera-richtext__area')
+  assert.equal(area.get('strong').text(), 'eight years')
+
+  area.element.querySelector('p').append(' More.') // what typing does to the DOM
+  await area.trigger('input')
+  const body = () => state.page.value.root.slots.content[1].props.body
+  assert.equal(body()[0].children.at(-1).text, ' designing dashboards, admin panels and the forms nobody wants to fill in. More.')
+  assert.deepEqual(body()[0].children[1], { text: 'eight years', marks: ['bold'] })
+
+  state.undo()
+  await flushPromises()
+  assert.equal(area.element.textContent.includes('More.'), false)
+  assert.equal(area.get('strong').text(), 'eight years')
+})
+
+test('rich text offers only the marks the schema allows', async () => {
+  const { wrapper } = await editor()
+  await select(wrapper, 'p2x8v5n1')
+  const buttons = wrapper.findAll('.tessera-richtext__toolbar button').map((button) => button.text())
+  assert.deepEqual(buttons, ['B', 'I', 'Link'])
 })
