@@ -1,6 +1,6 @@
 <script setup>
 import { createValidator } from '@tessera/core'
-import { TesseraBlocks } from '@tessera/vue'
+import { TesseraBlocks, TesseraFields, TesseraOutline, useEditor } from '@tessera/vue'
 import { computed, ref, shallowRef, watch } from 'vue'
 
 import schema from '../schema.json'
@@ -18,6 +18,7 @@ const pageFile = (name) => broken[`../invalid/${name}.json`]
 
 // The pages to try, in words a visitor understands.
 const examples = [
+  { id: 'edit', title: 'Edit a profile', edit: true },
   { id: 'valid', title: 'A valid profile', page: validPage },
   ...[
     ['javascript-url', 'A link that runs code'],
@@ -34,7 +35,7 @@ const examples = [
 ]
 
 // The address keeps the chosen page: /#javascript-url opens that example.
-const fromHash = () => examples.find((example) => `#${example.id}` === location.hash) ?? examples[0]
+const fromHash = () => examples.find((example) => `#${example.id}` === location.hash) ?? examples[1]
 // shallowRef: the page is only read, so Vue does not need to watch inside it.
 const selected = shallowRef(fromHash())
 watch(selected, (example) => history.replaceState(null, '', `#${example.id}`))
@@ -46,7 +47,21 @@ createValidator()
   .catch((error) => (loadError.value = error.message))
 
 // Every page is checked before it is drawn, the way a server checks it before saving.
-const issues = computed(() => validator.value?.validate(schema, selected.value.page) ?? [])
+const issues = computed(() =>
+  selected.value.edit ? [] : (validator.value?.validate(schema, selected.value.page) ?? []),
+)
+
+// One editing session shared by the outline, the fields and the preview.
+// The preview shows editor.lastValid: a page with problems is never drawn,
+// even while you are still fixing it.
+const editor = useEditor({ schema, page: validPage })
+const savedAt = ref('')
+const save = () => (savedAt.value = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }))
+const status = computed(() => {
+  if (editor.loadError.value) return `The validator did not load: ${editor.loadError.value}`
+  const count = editor.issues.value.length
+  return count === 0 ? 'No problems' : count === 1 ? '1 problem' : `${count} problems`
+})
 </script>
 
 <template>
@@ -73,6 +88,24 @@ const issues = computed(() => validator.value?.validate(schema, selected.value.p
     <main class="stage">
       <p v-if="loadError" class="status">The validator did not load: {{ loadError }}</p>
       <p v-else-if="!validator" class="status">Loading the validator…</p>
+
+      <div v-else-if="selected.edit" class="editing">
+        <div class="toolbar">
+          <button type="button" class="tool" :disabled="!editor.canUndo.value" @click="editor.undo()">Undo</button>
+          <span class="toolbar-status" role="status">{{ status }}</span>
+          <span v-if="savedAt" class="saved">Saved at {{ savedAt }}</span>
+          <button type="button" class="tool primary" :disabled="!editor.valid.value" @click="save">Save</button>
+        </div>
+        <TesseraOutline class="pane" :editor="editor" />
+        <article class="sheet">
+          <TesseraBlocks
+            v-if="editor.lastValid.value"
+            :blocks="editor.lastValid.value.root.slots.content"
+            :components="components"
+          />
+        </article>
+        <TesseraFields class="pane" :editor="editor" />
+      </div>
 
       <article v-else-if="issues.length === 0" class="sheet">
         <TesseraBlocks :blocks="selected.page.root.slots.content" :components="components" />

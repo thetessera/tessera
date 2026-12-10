@@ -41,12 +41,14 @@
           "fields": {
             "src": {
               "type": "url",
+              "label": "Image address",
               "required": true,
               "protocols": ["https"],
               "hosts": ["cdn.example.com"]
             },
             "alt": {
               "type": "string",
+              "label": "Image description",
               "maxLength": 120
             }
           }
@@ -87,14 +89,17 @@
           "maxItems": 8,
           "of": {
             "type": "object",
+            "label": "Link",
             "fields": {
               "label": {
                 "type": "string",
+                "label": "Text",
                 "required": true,
                 "maxLength": 40
               },
               "href": {
                 "type": "url",
+                "label": "Address",
                 "required": true,
                 "protocols": ["https", "mailto"]
               }

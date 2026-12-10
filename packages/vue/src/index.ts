@@ -1,2 +1,5 @@
 export { TesseraBlocks, type BlockComponents } from './TesseraBlocks.js'
 export { TesseraRichText } from './TesseraRichText.js'
+export { useEditor, type Editor } from './editor.js'
+export { TesseraOutline } from './TesseraOutline.js'
+export { TesseraFields } from './TesseraFields.js'
