@@ -34,3 +34,19 @@ export interface TextRun {
   marks?: string[]
   href?: string
 }
+
+/**
+ * The block an issue path points into, or undefined for the page itself:
+ * "root.slots.content[2].slots.left[0].props.heading" gives the block h8j1r4z7.
+ */
+export function blockAt(page: Page, path: string): Block | undefined {
+  let slots: Record<string, Block[]> | undefined = page.root.slots
+  let found: Block | undefined
+  for (const [, slot, index] of path.matchAll(/\.slots\.([^.[\]]+)\[(\d+)\]/g)) {
+    const block: Block | undefined = slots && Object.hasOwn(slots, slot!) ? slots[slot!]![Number(index)] : undefined
+    if (!block) break
+    found = block
+    slots = block.slots
+  }
+  return found
+}

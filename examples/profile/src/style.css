@@ -252,3 +252,138 @@ a {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* Editing: the editor on the left, the last valid version of the page on the right. */
+
+.editing {
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.editing .sheet {
+  margin: 0;
+}
+
+.editor-pane {
+  position: sticky;
+  top: 24px;
+}
+
+.saved {
+  margin: 12px 0 0;
+  font-size: 0.88rem;
+  color: var(--malachite);
+}
+
+.tessera-editor {
+  font-size: 0.94rem;
+}
+
+.tessera-editor__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--stone);
+}
+
+.tessera-editor__status {
+  flex: 1;
+  color: var(--muted);
+}
+
+.tessera-editor__button {
+  padding: 4px 10px;
+  border: 1px solid var(--stone);
+  background: var(--paper);
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.tessera-editor__button:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.tessera-editor__button:disabled {
+  color: var(--stone);
+  cursor: default;
+}
+
+.tessera-editor__toolbar .tessera-editor__button[aria-label='Save the page']:not(:disabled) {
+  border-color: var(--malachite);
+  background: var(--malachite);
+  color: var(--paper);
+}
+
+.tessera-editor__blocks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tessera-editor__block {
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  background: var(--paper);
+  border-left: 3px solid var(--stone);
+}
+
+.tessera-editor__block--invalid {
+  border-left-color: var(--porphyry);
+}
+
+.tessera-editor__row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tessera-editor__label {
+  flex: 1;
+  font-weight: 500;
+}
+
+.tessera-editor__row .tessera-editor__button {
+  padding: 0 7px;
+  border-color: transparent;
+}
+
+.tessera-editor__issues {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.86rem;
+  color: var(--porphyry);
+}
+
+.tessera-editor__slot .tessera-editor__slot {
+  margin: 10px 0 2px 4px;
+  padding-left: 10px;
+  border-left: 1px dashed var(--stone);
+}
+
+.tessera-editor__slot-name {
+  margin: 0 0 6px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.tessera-editor__add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+@media (max-width: 1100px) {
+  .editing {
+    grid-template-columns: 1fr;
+  }
+
+  .editor-pane {
+    position: static;
+  }
+}

@@ -1,6 +1,6 @@
 <script setup>
 import { createValidator } from '@tessera/core'
-import { TesseraBlocks } from '@tessera/vue'
+import { TesseraBlocks, TesseraEditor } from '@tessera/vue'
 import { computed, ref, shallowRef, watch } from 'vue'
 
 import schema from '../schema.json'
@@ -18,6 +18,7 @@ const pageFile = (name) => broken[`../invalid/${name}.json`]
 
 // The pages to try, in words a visitor understands.
 const examples = [
+  { id: 'edit', title: 'Edit a profile', edit: true },
   { id: 'valid', title: 'A valid profile', page: validPage },
   ...[
     ['javascript-url', 'A link that runs code'],
@@ -34,7 +35,7 @@ const examples = [
 ]
 
 // The address keeps the chosen page: /#javascript-url opens that example.
-const fromHash = () => examples.find((example) => `#${example.id}` === location.hash) ?? examples[0]
+const fromHash = () => examples.find((example) => `#${example.id}` === location.hash) ?? examples[1]
 // shallowRef: the page is only read, so Vue does not need to watch inside it.
 const selected = shallowRef(fromHash())
 watch(selected, (example) => history.replaceState(null, '', `#${example.id}`))
@@ -46,7 +47,19 @@ createValidator()
   .catch((error) => (loadError.value = error.message))
 
 // Every page is checked before it is drawn, the way a server checks it before saving.
-const issues = computed(() => validator.value?.validate(schema, selected.value.page) ?? [])
+const issues = computed(() =>
+  selected.value.edit ? [] : (validator.value?.validate(schema, selected.value.page) ?? []),
+)
+
+// The page being edited. The preview shows the last version without problems:
+// a page with problems is never drawn, even while you are still fixing it.
+const draft = ref(structuredClone(validPage))
+const lastValid = shallowRef(validPage)
+const savedAt = ref('')
+watch([draft, validator], () => {
+  if (validator.value && validator.value.validate(schema, draft.value).length === 0) lastValid.value = draft.value
+})
+const save = () => (savedAt.value = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }))
 </script>
 
 <template>
@@ -73,6 +86,16 @@ const issues = computed(() => validator.value?.validate(schema, selected.value.p
     <main class="stage">
       <p v-if="loadError" class="status">The validator did not load: {{ loadError }}</p>
       <p v-else-if="!validator" class="status">Loading the validator…</p>
+
+      <div v-else-if="selected.edit" class="editing">
+        <div class="editor-pane">
+          <TesseraEditor v-model="draft" :schema="schema" @save="save" />
+          <p v-if="savedAt" class="saved">Saved at {{ savedAt }}</p>
+        </div>
+        <article class="sheet">
+          <TesseraBlocks :blocks="lastValid.root.slots.content" :components="components" />
+        </article>
+      </div>
 
       <article v-else-if="issues.length === 0" class="sheet">
         <TesseraBlocks :blocks="selected.page.root.slots.content" :components="components" />

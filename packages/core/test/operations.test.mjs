@@ -80,3 +80,11 @@ test('newId makes ids the validator accepts', () => {
   const next = apply(page, { op: 'insert', to: { slot: 'content' }, index: 1, block })
   assert.deepEqual(validator.validate(schema, next), [])
 })
+
+test('blockAt finds the block an issue points into', async () => {
+  const { blockAt } = await import('../dist/index.js')
+  assert.equal(blockAt(page, 'root.slots.content[2].slots.left[0].props.heading')?.id, 'h8j1r4z7')
+  assert.equal(blockAt(page, 'root.slots.content[1].props.body[0]')?.id, 'p2x8v5n1')
+  assert.equal(blockAt(page, 'root.slots.content'), undefined)
+  assert.equal(blockAt(page, 'root.slots.content[9]'), undefined)
+})
