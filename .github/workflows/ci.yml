@@ -90,3 +90,6 @@ jobs:
 
       - name: Build and test
         run: npm test
+
+      - name: Build the example app
+        run: npm run build -w examples/profile

@@ -1,0 +1,254 @@
+:root {
+  --ink: #1a1a1a;
+  --paper: #ffffff;
+  --travertine: #eceae5;
+  --stone: #c9c4b8;
+  --malachite: #0f6b4e;
+  --porphyry: #7e2a2a;
+  --muted: #5e5a52;
+
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--travertine);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--malachite);
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--malachite);
+  outline-offset: 2px;
+}
+
+/* Layout: the list of pages on the left, the page itself on the right. */
+
+.layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  min-height: 100vh;
+}
+
+.panel {
+  padding: 40px 28px;
+  border-right: 1px solid var(--stone);
+}
+
+.wordmark {
+  display: block;
+  height: auto;
+}
+
+.intro {
+  margin: 20px 0 28px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.examples {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.examples button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 7px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.94rem;
+  color: var(--muted);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* The tile from the logo marks the page you are looking at. */
+.examples button::before {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--stone);
+}
+
+.examples button:hover {
+  color: var(--ink);
+}
+
+.examples button.selected {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.examples button.selected::before {
+  border-color: var(--malachite);
+  background: var(--malachite);
+}
+
+.stage {
+  padding: 56px 40px;
+}
+
+.status {
+  color: var(--muted);
+}
+
+/* The profile, drawn by the block components. */
+
+.sheet {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 56px 56px 48px;
+  background: var(--paper);
+}
+
+.header {
+  margin-bottom: 40px;
+}
+
+.avatar {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 24px;
+  object-fit: cover;
+  background: var(--travertine);
+}
+
+.initials {
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.tagline {
+  margin: 12px 0 0;
+  max-width: 34em;
+  font-size: 1.12rem;
+  color: var(--muted);
+}
+
+.text {
+  margin-bottom: 32px;
+}
+
+.text h2 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.text p {
+  margin: 0 0 12px;
+  max-width: 36em;
+}
+
+.columns {
+  display: grid;
+  gap: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--travertine);
+}
+
+.links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links li + li {
+  margin-top: 6px;
+}
+
+/* A page that did not pass. */
+
+.rejected {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 40px 48px;
+  background: var(--paper);
+  border-top: 4px solid var(--porphyry);
+}
+
+.rejected h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.rejected > p {
+  margin: 8px 0 28px;
+  color: var(--muted);
+}
+
+.rejected ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rejected li {
+  padding: 14px 0;
+  border-top: 1px solid var(--travertine);
+}
+
+.rejected .message {
+  margin: 0 0 4px;
+  font-weight: 500;
+}
+
+.rejected code {
+  font-size: 0.84rem;
+  color: var(--porphyry);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    border-right: 0;
+    border-bottom: 1px solid var(--stone);
+  }
+
+  .stage {
+    padding: 24px 16px;
+  }
+
+  .sheet,
+  .rejected {
+    padding: 32px 24px;
+  }
+
+  .columns {
+    grid-template-columns: 1fr !important;
+  }
+}
