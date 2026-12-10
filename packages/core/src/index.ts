@@ -8,6 +8,7 @@
 import './wasm_exec.js'
 
 export type { Block, Page, Paragraph, RichText, TextRun } from './page.js'
+export { OperationError, apply, newId, type Operation, type SlotRef } from './operations.js'
 
 /** One problem the validator found in a page. */
 export interface Issue {
