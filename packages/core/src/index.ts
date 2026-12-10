@@ -7,6 +7,8 @@
 // The build copies it from TinyGo next to this file.
 import './wasm_exec.js'
 
+export type { Block, Page } from './page.js'
+
 /** One problem the validator found in a page. */
 export interface Issue {
   /** Where the problem is: "root.slots.content[1].props.href". */
