@@ -50,3 +50,19 @@ export function blockAt(page: Page, path: string): Block | undefined {
   }
   return found
 }
+
+/** The path of a block, in the form issue paths use: "root.slots.content[2].slots.left[0]". */
+export function pathOf(page: Page, id: string): string | undefined {
+  const search = (slots: Record<string, Block[]> | undefined, path: string): string | undefined => {
+    for (const [slot, list] of Object.entries(slots ?? {})) {
+      for (const [index, block] of list.entries()) {
+        const here = `${path}.slots.${slot}[${index}]`
+        if (block.id === id) return here
+        const inside = search(block.slots, here)
+        if (inside) return inside
+      }
+    }
+    return undefined
+  }
+  return search(page.root.slots, 'root')
+}

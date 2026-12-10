@@ -88,3 +88,10 @@ test('blockAt finds the block an issue points into', async () => {
   assert.equal(blockAt(page, 'root.slots.content'), undefined)
   assert.equal(blockAt(page, 'root.slots.content[9]'), undefined)
 })
+
+test('pathOf gives the path issues use for a block', async () => {
+  const { pathOf } = await import('../dist/index.js')
+  assert.equal(pathOf(page, 'h8j1r4z7'), 'root.slots.content[2].slots.left[0]')
+  assert.equal(pathOf(page, 'k7f3m2q9'), 'root.slots.content[0]')
+  assert.equal(pathOf(page, 'nope'), undefined)
+})

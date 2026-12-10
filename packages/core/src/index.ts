@@ -7,7 +7,7 @@
 // The build copies it from TinyGo next to this file.
 import './wasm_exec.js'
 
-export { blockAt, type Block, type Page, type Paragraph, type RichText, type TextRun } from './page.js'
+export { blockAt, pathOf, type Block, type Page, type Paragraph, type RichText, type TextRun } from './page.js'
 export type { AllowRule, BlockDef, PropDef, Schema, SlotDef } from './schema.js'
 export { OperationError, apply, newId, type Operation, type SlotRef } from './operations.js'
 

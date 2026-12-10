@@ -1,6 +1,6 @@
 <script setup>
 import { createValidator } from '@tessera/core'
-import { TesseraBlocks, TesseraEditor } from '@tessera/vue'
+import { TesseraBlocks, TesseraFields, TesseraOutline, useEditor } from '@tessera/vue'
 import { computed, ref, shallowRef, watch } from 'vue'
 
 import schema from '../schema.json'
@@ -51,15 +51,17 @@ const issues = computed(() =>
   selected.value.edit ? [] : (validator.value?.validate(schema, selected.value.page) ?? []),
 )
 
-// The page being edited. The preview shows the last version without problems:
-// a page with problems is never drawn, even while you are still fixing it.
-const draft = ref(structuredClone(validPage))
-const lastValid = shallowRef(validPage)
+// One editing session shared by the outline, the fields and the preview.
+// The preview shows editor.lastValid: a page with problems is never drawn,
+// even while you are still fixing it.
+const editor = useEditor({ schema, page: validPage })
 const savedAt = ref('')
-watch([draft, validator], () => {
-  if (validator.value && validator.value.validate(schema, draft.value).length === 0) lastValid.value = draft.value
-})
 const save = () => (savedAt.value = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }))
+const status = computed(() => {
+  if (editor.loadError.value) return `The validator did not load: ${editor.loadError.value}`
+  const count = editor.issues.value.length
+  return count === 0 ? 'No problems' : count === 1 ? '1 problem' : `${count} problems`
+})
 </script>
 
 <template>
@@ -88,13 +90,21 @@ const save = () => (savedAt.value = new Date().toLocaleTimeString([], { hour: '2
       <p v-else-if="!validator" class="status">Loading the validator…</p>
 
       <div v-else-if="selected.edit" class="editing">
-        <div class="editor-pane">
-          <TesseraEditor v-model="draft" :schema="schema" @save="save" />
-          <p v-if="savedAt" class="saved">Saved at {{ savedAt }}</p>
+        <div class="toolbar">
+          <button type="button" class="tool" :disabled="!editor.canUndo.value" @click="editor.undo()">Undo</button>
+          <span class="toolbar-status" role="status">{{ status }}</span>
+          <span v-if="savedAt" class="saved">Saved at {{ savedAt }}</span>
+          <button type="button" class="tool primary" :disabled="!editor.valid.value" @click="save">Save</button>
         </div>
+        <TesseraOutline class="pane" :editor="editor" />
         <article class="sheet">
-          <TesseraBlocks :blocks="lastValid.root.slots.content" :components="components" />
+          <TesseraBlocks
+            v-if="editor.lastValid.value"
+            :blocks="editor.lastValid.value.root.slots.content"
+            :components="components"
+          />
         </article>
+        <TesseraFields class="pane" :editor="editor" />
       </div>
 
       <article v-else-if="issues.length === 0" class="sheet">
