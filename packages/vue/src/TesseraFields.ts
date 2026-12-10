@@ -1,7 +1,8 @@
-import { blockAt, pathOf, type Paragraph, type PropDef, type RichText } from '@tessera/core'
+import { blockAt, pathOf, type PropDef, type RichText } from '@tessera/core'
 import { defineComponent, h, type PropType, type VNode } from 'vue'
 
 import type { Editor } from './editor.js'
+import { TesseraRichTextInput } from './TesseraRichTextInput.js'
 
 /**
  * A form for the fields of the selected block, built from the schema:
@@ -79,21 +80,16 @@ export const TesseraFields = defineComponent({
               (def.options ?? []).map((option) => h('option', { value: option }, option)),
             ),
           ])
-        case 'richtext': {
-          const text = isRichText(value) ? value : undefined
+        case 'richtext':
           return input(label, id, path, def, [
-            h('textarea', {
-              id,
-              class: 'tessera-fields__input',
-              rows: 6,
-              value: toText(text),
-              onInput: (event: Event) => set(fromText((event.target as HTMLTextAreaElement).value, text)),
+            h(TesseraRichTextInput, {
+              modelValue: isRichText(value) ? value : undefined,
+              marks: def.marks ?? [],
+              links: def.links !== undefined,
+              labelledby: `${id}-label`,
+              'onUpdate:modelValue': set,
             }),
-            hasFormatting(text)
-              ? h('p', { class: 'tessera-fields__hint' }, 'Bold, italic and links stay in paragraphs you leave as they are.')
-              : null,
           ])
-        }
         default: // string, url
           return input(label, id, path, def, [
             h('input', {
@@ -114,7 +110,12 @@ export const TesseraFields = defineComponent({
     // A labelled input with its problems under it.
     function input(label: string, id: string, path: string, def: PropDef, control: (VNode | null)[]): VNode {
       return h('div', { class: 'tessera-fields__field' }, [
-        h('label', { class: 'tessera-fields__label', for: id }, def.required ? `${label} (required)` : label),
+        h(
+          // A rich text area is not a form control, so it is named through aria-labelledby instead of for.
+          def.type === 'richtext' ? 'p' : 'label',
+          { class: 'tessera-fields__label', id: `${id}-label`, for: def.type === 'richtext' ? undefined : id },
+          def.required ? `${label} (required)` : label,
+        ),
         ...control,
         issues(props.editor.issuesAt(path)),
       ])
@@ -167,21 +168,4 @@ function isObject(value: unknown): value is Record<string, unknown> {
 
 function isRichText(value: unknown): value is RichText {
   return Array.isArray(value) && value.every((node) => isObject(node) && Array.isArray(node.children))
-}
-
-// Rich text is edited as plain text: paragraphs are separated by an empty line.
-const plain = (paragraph: Paragraph) => paragraph.children.map((run) => run.text).join('')
-const toText = (text: RichText | undefined) => (text ?? []).map(plain).join('\n\n')
-
-// A paragraph the user did not change keeps its bold, italic and links.
-function fromText(value: string, old: RichText | undefined): RichText | undefined {
-  if (value.trim() === '') return undefined
-  return value.split(/\n{2,}/).map((part, index) => {
-    const before = old?.[index]
-    return before && plain(before) === part ? before : { type: 'paragraph', children: [{ text: part }] }
-  })
-}
-
-function hasFormatting(text: RichText | undefined): boolean {
-  return (text ?? []).some((paragraph) => paragraph.children.some((run) => run.marks?.length || run.href))
 }
