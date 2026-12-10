@@ -7,7 +7,7 @@
 // The build copies it from TinyGo next to this file.
 import './wasm_exec.js'
 
-export type { Block, Page } from './page.js'
+export type { Block, Page, Paragraph, RichText, TextRun } from './page.js'
 
 /** One problem the validator found in a page. */
 export interface Issue {

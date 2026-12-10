@@ -19,3 +19,18 @@ export interface Block {
   /** Named lists of child blocks, for blocks such as columns. */
   slots?: Record<string, Block[]>
 }
+
+/** Formatted text, stored as structure, never as HTML. See core/richtext.go. */
+export type RichText = Paragraph[]
+
+export interface Paragraph {
+  type: 'paragraph'
+  children: TextRun[]
+}
+
+/** A piece of text with optional marks ("bold", "italic") and an optional link. */
+export interface TextRun {
+  text: string
+  marks?: string[]
+  href?: string
+}
