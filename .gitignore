@@ -12,3 +12,7 @@ dist/
 .idea/
 npm-debug.log*
 pnpm-debug.log*
+# Laravel package
+/laravel/vendor/
+/laravel/composer.lock
+.phpunit.cache/
