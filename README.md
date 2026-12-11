@@ -28,6 +28,29 @@ tessera validate --schema schema.json page.json   # or the page on standard inpu
 
 It prints the issues as a JSON array and exits with 0 when the page is valid, 1 when the page has issues, and 2 when the command, the schema or a file is wrong. Any backend that can run a command can use it: Laravel, Django, Spring, .NET and others. For Laravel there is a validation rule: see [laravel/](laravel/README.md).
 
+## Change a schema without breaking stored pages
+
+Every page records the schema version it was made for. When you change the schema, raise its `version` and describe in `migrations` how to bring older pages up to it:
+
+```json
+"version": 2,
+"migrations": [
+  { "from": 1, "steps": [
+    { "op": "renameProp", "block": "header", "from": "tagline", "to": "bio" },
+    { "op": "setDefault", "block": "header", "prop": "size", "value": "small" },
+    { "op": "removeBlock", "block": "links" }
+  ]}
+]
+```
+
+The steps are `renameProp`, `removeProp`, `setDefault` (only where the prop is missing), `renameBlock` and `removeBlock` (with the blocks inside it). Each applies to every block of the named type. Migrations are data, so the same steps run in every language:
+
+```sh
+tessera migrate --schema schema.json page.json   # prints {"page": ..., "issues": [...]}
+```
+
+The migrated page is checked right away; `page` is null when the page cannot be migrated.
+
 ## License
 
 [MIT](LICENSE)

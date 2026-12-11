@@ -14,6 +14,9 @@ type Schema struct {
 	Limits  Limits           `json:"limits"`
 	Root    Block            `json:"root"`
 	Blocks  map[string]Block `json:"blocks"`
+
+	// Migrations bring pages of older versions up to this one.
+	Migrations []Migration `json:"migrations"`
 }
 
 // Limits caps the size of a whole page.
@@ -118,7 +121,7 @@ func (s *Schema) check() error {
 			return err
 		}
 	}
-	return nil
+	return s.checkMigrations()
 }
 
 func (s *Schema) checkBlock(path string, b Block) error {

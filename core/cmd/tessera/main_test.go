@@ -68,3 +68,24 @@ func TestUsageAndSchemaErrors(t *testing.T) {
 		}
 	}
 }
+
+func TestMigrateACurrentPage(t *testing.T) {
+	code, out, _ := call(t, "", "migrate", "--schema", schema, page)
+	var result struct {
+		Page   map[string]any
+		Issues []map[string]string
+	}
+	if err := json.Unmarshal([]byte(out), &result); err != nil {
+		t.Fatalf("bad output %q: %v", out, err)
+	}
+	if code != 0 || result.Page["schema"] != "profile" || len(result.Issues) != 0 {
+		t.Fatalf("got %d %q", code, out)
+	}
+}
+
+func TestMigrateAPageThatCannotBe(t *testing.T) {
+	code, out, _ := call(t, `{"tessera":1,"schema":"other","schemaVersion":1}`, "migrate", "--schema", schema)
+	if code != 1 || !strings.HasPrefix(out, `{"page":null,"issues":[{`) {
+		t.Fatalf("got %d %q", code, out)
+	}
+}
