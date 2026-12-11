@@ -1,6 +1,6 @@
 <script setup>
 import { createValidator } from '@tessera/core'
-import { TesseraBlocks, TesseraFields, TesseraOutline, useEditor } from '@tessera/vue'
+import { TesseraBlocks, TesseraFields, TesseraOutline, TesseraPreview, useEditor } from '@tessera/vue'
 import { computed, ref, shallowRef, watch } from 'vue'
 
 import schema from '../schema.json'
@@ -98,11 +98,7 @@ const status = computed(() => {
         </div>
         <TesseraOutline class="pane" :editor="editor" />
         <article class="sheet">
-          <TesseraBlocks
-            v-if="editor.lastValid.value"
-            :blocks="editor.lastValid.value.root.slots.content"
-            :components="components"
-          />
+          <TesseraPreview :editor="editor" :components="components" />
         </article>
         <TesseraFields class="pane" :editor="editor" />
       </div>

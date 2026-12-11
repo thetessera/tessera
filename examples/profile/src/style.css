@@ -535,3 +535,19 @@ a {
     position: static;
   }
 }
+
+/* The preview: a click on a block selects it. Tessera only marks the blocks. */
+.tessera-preview [data-tessera-block] {
+  cursor: pointer;
+  outline: 1px solid transparent;
+  outline-offset: 4px;
+}
+
+.tessera-preview [data-tessera-block]:hover {
+  outline-color: var(--stone);
+}
+
+.tessera-preview [data-tessera-selected],
+.tessera-preview [data-tessera-selected]:hover {
+  outline: 2px solid var(--malachite);
+}
