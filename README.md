@@ -18,6 +18,16 @@ Letting end users edit a page means accepting page data you did not write. The s
 - **vue** — the editor and the renderer
 - **server** — server-side validation of pages before they are stored
 
+## Check pages on your server
+
+The editor checks pages in the browser, but anyone can send your server a page without it. Check every page again before you store it, with the `tessera` command (`make -C core cli` builds it):
+
+```sh
+tessera validate --schema schema.json page.json   # or the page on standard input
+```
+
+It prints the issues as a JSON array and exits with 0 when the page is valid, 1 when the page has issues, and 2 when the command, the schema or a file is wrong. Any backend that can run a command can use it: Laravel, Django, Spring, .NET and others.
+
 ## License
 
 [MIT](LICENSE)
