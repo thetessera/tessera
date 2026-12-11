@@ -4,6 +4,9 @@ import type { Block } from '@tessera/core'
 /** Which Vue component draws each block type: { header: ProfileHeader, ... }. */
 export type BlockComponents = Record<string, Component>
 
+/** Extra attributes for the root element of each block's component, such as data-* marks. */
+export type BlockAttrs = (block: Block) => Record<string, unknown>
+
 /**
  * Draws a list of blocks with the components you give it:
  *
@@ -20,17 +23,18 @@ export const TesseraBlocks = defineComponent({
   props: {
     blocks: { type: Array as PropType<Block[]>, required: true },
     components: { type: Object as PropType<BlockComponents>, required: true },
+    blockAttrs: { type: Function as PropType<BlockAttrs>, default: undefined },
   },
   setup(props) {
-    return () => renderBlocks(props.blocks, props.components)
+    return () => renderBlocks(props.blocks, props.components, props.blockAttrs)
   },
 })
 
-function renderBlocks(blocks: Block[], components: BlockComponents): VNode[] {
-  return blocks.map((block) => renderBlock(block, components))
+function renderBlocks(blocks: Block[], components: BlockComponents, attrs?: BlockAttrs): VNode[] {
+  return blocks.map((block) => renderBlock(block, components, attrs))
 }
 
-function renderBlock(block: Block, components: BlockComponents): VNode {
+function renderBlock(block: Block, components: BlockComponents, attrs?: BlockAttrs): VNode {
   // Own properties only: a block type such as "constructor" must not find Object's methods.
   const component = Object.hasOwn(components, block.type) ? components[block.type] : undefined
   if (!component) {
@@ -40,9 +44,9 @@ function renderBlock(block: Block, components: BlockComponents): VNode {
 
   const slots: Record<string, () => VNode[]> = {}
   for (const [name, children] of Object.entries(block.slots ?? {})) {
-    slots[name] = () => renderBlocks(children, components)
+    slots[name] = () => renderBlocks(children, components, attrs)
   }
 
   // The key lets Vue keep a block's component when blocks are reordered, instead of rebuilding it.
-  return h(component, { ...block.props, key: block.id }, slots)
+  return h(component, { ...block.props, ...attrs?.(block), key: block.id }, slots)
 }
