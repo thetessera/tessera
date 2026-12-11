@@ -26,7 +26,7 @@ The editor checks pages in the browser, but anyone can send your server a page w
 tessera validate --schema schema.json page.json   # or the page on standard input
 ```
 
-It prints the issues as a JSON array and exits with 0 when the page is valid, 1 when the page has issues, and 2 when the command, the schema or a file is wrong. Any backend that can run a command can use it: Laravel, Django, Spring, .NET and others.
+It prints the issues as a JSON array and exits with 0 when the page is valid, 1 when the page has issues, and 2 when the command, the schema or a file is wrong. Any backend that can run a command can use it: Laravel, Django, Spring, .NET and others. For Laravel there is a validation rule: see [laravel/](laravel/README.md).
 
 ## License
 

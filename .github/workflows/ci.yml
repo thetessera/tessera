@@ -93,3 +93,41 @@ jobs:
 
       - name: Build the example app
         run: npm run build -w examples/profile
+
+  laravel:
+    name: Laravel (PHP ${{ matrix.php }}, ${{ matrix.deps }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - php: '8.2'
+            deps: lowest
+          - php: '8.4'
+            deps: highest
+    defaults:
+      run:
+        working-directory: laravel
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      # The tests run the real tessera command.
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: core/go.mod
+
+      - name: Build the tessera command
+        run: make -C ../core cli
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+
+      - name: Install dependencies
+        run: composer update --no-interaction --no-progress ${{ matrix.deps == 'lowest' && '--prefer-lowest --prefer-stable' || '' }}
+
+      - name: Run tests
+        run: vendor/bin/phpunit
