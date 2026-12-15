@@ -23,6 +23,12 @@
       "default": "./dist/index.js"
     }
   },
+  "imports": {
+    "#instantiate": {
+      "node": "./dist/instantiate.node.js",
+      "default": "./dist/instantiate.browser.js"
+    }
+  },
   "files": [
     "dist"
   ],
