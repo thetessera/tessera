@@ -1,6 +1,6 @@
 <script setup>
-import { createValidator } from '@tessera/core'
-import { TesseraBlocks, TesseraFields, TesseraOutline, TesseraPreview, useEditor } from '@tessera/vue'
+import { createValidator } from '@thetessera/core'
+import { TesseraBlocks, TesseraFields, TesseraOutline, TesseraPreview, useEditor } from '@thetessera/vue'
 import { computed, ref, shallowRef, watch } from 'vue'
 
 import schema from '../schema.json'

@@ -1,5 +1,5 @@
 {
-  "name": "@tessera/core",
+  "name": "@thetessera/core",
   "version": "0.0.0",
   "private": true,
   "description": "Tessera page validation for browsers and Node",

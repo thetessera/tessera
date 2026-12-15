@@ -4,7 +4,7 @@
 // Cmd+B, a pasted page), only paragraphs, allowed marks and links come out.
 // Everything else is dropped, so no HTML from outside ever reaches the page.
 
-import type { Paragraph, RichText, TextRun } from '@tessera/core'
+import type { Paragraph, RichText, TextRun } from '@thetessera/core'
 
 /** Which HTML tag draws each mark. */
 export const markTags: Record<string, string> = { bold: 'strong', italic: 'em' }

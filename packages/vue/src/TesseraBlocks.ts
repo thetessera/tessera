@@ -1,5 +1,5 @@
 import { createCommentVNode, defineComponent, h, type Component, type PropType, type VNode } from 'vue'
-import type { Block } from '@tessera/core'
+import type { Block } from '@thetessera/core'
 
 /** Which Vue component draws each block type: { header: ProfileHeader, ... }. */
 export type BlockComponents = Record<string, Component>

@@ -1,4 +1,4 @@
-import { blockAt, pathOf, type PropDef, type RichText } from '@tessera/core'
+import { blockAt, pathOf, type PropDef, type RichText } from '@thetessera/core'
 import { defineComponent, h, type PropType, type VNode } from 'vue'
 
 import type { Editor } from './editor.js'

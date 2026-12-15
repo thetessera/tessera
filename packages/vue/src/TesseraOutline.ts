@@ -1,4 +1,4 @@
-import { newId, type Block, type BlockDef, type Schema, type SlotDef, type SlotRef } from '@tessera/core'
+import { newId, type Block, type BlockDef, type Schema, type SlotDef, type SlotRef } from '@thetessera/core'
 import { defineComponent, h, type PropType, type VNode } from 'vue'
 
 import type { Editor } from './editor.js'

@@ -9,7 +9,7 @@ import { after, test } from 'node:test'
 
 const { mount, flushPromises } = await import('@vue/test-utils')
 const { h } = await import('vue')
-const { createValidator } = await import('@tessera/core')
+const { createValidator } = await import('@thetessera/core')
 const { TesseraFields, TesseraOutline, useEditor } = await import('../dist/index.js')
 
 after(() => GlobalRegistrator.unregister())

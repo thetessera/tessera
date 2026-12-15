@@ -1,5 +1,5 @@
 import { defineComponent, h, type PropType, type VNodeChild } from 'vue'
-import type { RichText, TextRun } from '@tessera/core'
+import type { RichText, TextRun } from '@thetessera/core'
 
 import { markTags } from './richtextDom.js'
 
