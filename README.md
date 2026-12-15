@@ -6,27 +6,36 @@
 A page builder for Vue where pages are edited by your users and by AI — and every change passes the same validation.
 
 > [!WARNING]
-> Early stage — not usable yet. Nothing is published, and everything here may change.
+> Early stage: the API may change before 1.0.
 
 ## Why
 
 Letting end users edit a page means accepting page data you did not write. The same is true for AI-generated pages and for imported ones. Tessera treats all three as untrusted input: a page is plain JSON, and it is checked against a schema of allowed blocks and props before it is saved or rendered.
 
-## Planned
+## Packages
 
-- **core** — page schema, validation, sanitization and schema migrations
-- **vue** — the editor and the renderer
-- **server** — server-side validation of pages before they are stored
+| Package | What it does |
+|---|---|
+| [`@thetessera/core`](packages/core) | Checks pages against a schema in browsers and Node, migrates and changes them |
+| [`@thetessera/vue`](packages/vue) | Draws pages with your own Vue components, and the editor parts |
+| [`tessera`](core/cmd/tessera) | The same checks as a command for your server |
+| [`thetessera/laravel`](laravel) | A Laravel validation rule around the command |
+
+```sh
+npm install @thetessera/vue @thetessera/core
+```
+
+Try it from a clone with `npm install && npm run dev` (needs Go and [TinyGo](https://tinygo.org) to build the checks): a profile page, its schema, broken pages the checks refuse, and the editor ([examples/profile](examples/profile)).
 
 ## Check pages on your server
 
-The editor checks pages in the browser, but anyone can send your server a page without it. Check every page again before you store it, with the `tessera` command (`make -C core cli` builds it):
+The editor checks pages in the browser, but anyone can send your server a page without it. Check every page again before you store it, with the `tessera` command. Download it for your system from the [releases](https://github.com/thetessera/tessera/releases/latest) (or build it with `make -C core cli`):
 
 ```sh
 tessera validate --schema schema.json page.json   # or the page on standard input
 ```
 
-It prints the issues as a JSON array and exits with 0 when the page is valid, 1 when the page has issues, and 2 when the command, the schema or a file is wrong. Any backend that can run a command can use it: Laravel, Django, Spring, .NET and others. For Laravel there is a validation rule: see [laravel/](laravel/README.md).
+It prints the issues as a JSON array and exits with 0 when the page is valid, 1 when the page has issues, and 2 when the command, the schema or a file is wrong. Any backend that can run a command can use it: Laravel, Django, Spring, .NET and others. For Laravel there is a validation rule: `composer require thetessera/laravel`, see [laravel/](laravel/README.md).
 
 ## Change a schema without breaking stored pages
 
