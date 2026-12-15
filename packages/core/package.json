@@ -28,7 +28,7 @@
   ],
   "scripts": {
     "build": "rm -rf dist && make -C ../../core wasm && tsc && cp ../../core/dist/tessera.wasm ../../core/dist/wasm_exec.js src/wasm_exec.d.ts dist/",
-    "test": "npm run build && node --test test/"
+    "test": "npm run build && node --test"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",
