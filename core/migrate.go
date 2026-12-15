@@ -1,7 +1,6 @@
 package core
 
 import (
-	"encoding/json"
 	"fmt"
 )
 
@@ -19,12 +18,54 @@ type Migration struct {
 //	renameBlock  the type becomes To
 //	removeBlock  the block goes, with the blocks inside it
 type Step struct {
-	Op    string          `json:"op"`
-	Block string          `json:"block"`
-	Prop  string          `json:"prop,omitempty"`
-	From  string          `json:"from,omitempty"`
-	To    string          `json:"to,omitempty"`
-	Value json.RawMessage `json:"value,omitempty"`
+	Op    string `json:"op"`
+	Block string `json:"block"`
+	Prop  string `json:"prop,omitempty"`
+	From  string `json:"from,omitempty"`
+	To    string `json:"to,omitempty"`
+	Value any    `json:"value,omitempty"`
+
+	// HasValue tells "value": null, a valid default, from no value at all.
+	HasValue bool `json:"-"`
+}
+
+func readMigration(r *reader) (m Migration, err error) {
+	err = r.object(func(name string) (err error) {
+		switch name {
+		case "from":
+			m.From, err = r.integer()
+		case "steps":
+			m.Steps, err = readList(r, readStep)
+		default:
+			err = r.unknown(name)
+		}
+		return err
+	})
+	return m, err
+}
+
+func readStep(r *reader) (st Step, err error) {
+	err = r.object(func(name string) (err error) {
+		switch name {
+		case "op":
+			st.Op, err = r.str()
+		case "block":
+			st.Block, err = r.str()
+		case "prop":
+			st.Prop, err = r.str()
+		case "from":
+			st.From, err = r.str()
+		case "to":
+			st.To, err = r.str()
+		case "value":
+			st.Value, err = r.value()
+			st.HasValue = true
+		default:
+			err = r.unknown(name)
+		}
+		return err
+	})
+	return st, err
 }
 
 func (s *Schema) checkMigrations() error {
@@ -66,12 +107,8 @@ func (st Step) check() error {
 	case "removeProp":
 		return need("prop", st.Prop)
 	case "setDefault":
-		if len(st.Value) == 0 {
+		if !st.HasValue {
 			return fmt.Errorf("value: is required for setDefault")
-		}
-		var v any
-		if err := json.Unmarshal(st.Value, &v); err != nil {
-			return fmt.Errorf("value: %w", err)
 		}
 		return need("prop", st.Prop)
 	case "renameBlock":
@@ -123,7 +160,7 @@ func (s *Schema) Migrate(data []byte) ([]byte, []Issue) {
 		p.SchemaVersion++
 	}
 
-	out, err := json.Marshal(p)
+	out, err := writePage(p)
 	if err != nil {
 		return nil, []Issue{{Code: "invalid_json", Message: err.Error()}}
 	}
@@ -162,12 +199,12 @@ func applyToBlock(step Step, n Node) Node {
 		delete(n.Props, step.Prop)
 	case "setDefault":
 		if _, ok := n.Props[step.Prop]; !ok {
-			var v any
-			_ = json.Unmarshal(step.Value, &v) // checked when the schema was parsed
 			if n.Props == nil {
 				n.Props = map[string]any{}
 			}
-			n.Props[step.Prop] = v
+			// Shared by every block it is set on: safe, because the migrated
+			// page is only written out, never changed in place.
+			n.Props[step.Prop] = step.Value
 		}
 	}
 	return n
