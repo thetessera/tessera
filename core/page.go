@@ -14,10 +14,10 @@ type Page struct {
 }
 
 type Node struct {
-	ID    string            `json:"id"`
-	Type  string            `json:"type"`
-	Props map[string]any    `json:"props"`
-	Slots map[string][]Node `json:"slots"`
+	ID    string            `json:"id,omitempty"`
+	Type  string            `json:"type,omitempty"`
+	Props map[string]any    `json:"props,omitempty"`
+	Slots map[string][]Node `json:"slots,omitempty"`
 }
 
 func parsePage(data []byte) (*Page, error) {

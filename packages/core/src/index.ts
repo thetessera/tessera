@@ -2,13 +2,16 @@
 //
 //   const validator = await createValidator()
 //   const issues = validator.validate(schema, page) // [] means the page is valid
+//   const { page: current } = validator.migrate(schema, oldPage)
 
 // Defines globalThis.Go: the runtime that starts a Go program built for WebAssembly.
 // The build copies it from TinyGo next to this file.
 import './wasm_exec.js'
 
+import type { Page } from './page.js'
+
 export { blockAt, pathOf, type Block, type Page, type Paragraph, type RichText, type TextRun } from './page.js'
-export type { AllowRule, BlockDef, PropDef, Schema, SlotDef } from './schema.js'
+export type { AllowRule, BlockDef, Migration, MigrationStep, PropDef, Schema, SlotDef } from './schema.js'
 export { OperationError, apply, newId, type Operation, type SlotRef } from './operations.js'
 
 /** One problem the validator found in a page. */
@@ -28,6 +31,20 @@ export interface Validator {
    * Throws SchemaError if the schema itself is broken.
    */
   validate(schema: string | object, page: string | object): Issue[]
+
+  /**
+   * Brings a page made for an older version of the schema up to its current version,
+   * then checks it. A page already at the current version comes back as it is.
+   * When the page cannot be migrated, page is null and issues say why
+   * ("schema_mismatch", "no_migration"). Throws SchemaError if the schema is broken.
+   */
+  migrate(schema: string | object, page: string | object): Migrated
+}
+
+export interface Migrated {
+  page: Page | null
+  /** Problems of the migrated page; empty means it is valid. */
+  issues: Issue[]
 }
 
 /** The schema is broken: a mistake of the developer who wrote it, not of the page. */
@@ -55,14 +72,21 @@ async function start(): Promise<Validator> {
   void go.run(instance) // not awaited: the Go program keeps running to answer calls
 
   const call = globalThis.tesseraValidate
-  if (!call) throw new Error('tessera.wasm started but did not register tesseraValidate')
-  delete globalThis.tesseraValidate // keep it private to this module
+  const callMigrate = globalThis.tesseraMigrate
+  if (!call || !callMigrate) throw new Error('tessera.wasm started but did not register its functions')
+  delete globalThis.tesseraValidate // keep them private to this module
+  delete globalThis.tesseraMigrate
 
   return {
     validate(schema, page) {
       const result = JSON.parse(call(toJSON(schema), toJSON(page))) as { error?: string; issues: Issue[] }
       if (result.error) throw new SchemaError(result.error)
       return result.issues
+    },
+    migrate(schema, page) {
+      const result = JSON.parse(callMigrate(toJSON(schema), toJSON(page))) as Migrated & { error?: string }
+      if (result.error) throw new SchemaError(result.error)
+      return { page: result.page, issues: result.issues }
     },
   }
 }

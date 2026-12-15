@@ -1,10 +1,13 @@
-// Command tessera checks a page against a schema, for servers in any language.
+// Command tessera checks pages against a schema, for servers in any language.
 //
 //	tessera validate --schema schema.json [page.json]
+//	tessera migrate  --schema schema.json [page.json]
 //
 // The page is read from the file, or from standard input when no file is given.
-// The issues are printed as a JSON array. Exit status: 0 the page is valid,
-// 1 the page has issues, 2 the command, the schema or a file is wrong.
+// validate prints the issues as a JSON array. migrate brings an older page up
+// to the schema's version and prints {"page": ..., "issues": [...]}; page is
+// null when it cannot be migrated. Exit status: 0 the page is valid, 1 the page
+// has issues, 2 the command, the schema or a file is wrong.
 package main
 
 import (
@@ -24,19 +27,22 @@ func main() {
 	os.Exit(run(os.Args[1:], os.Stdin, os.Stdout, os.Stderr))
 }
 
+const usage = `usage: tessera validate --schema schema.json [page.json]
+       tessera migrate  --schema schema.json [page.json]`
+
 func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
-	if len(args) == 0 || args[0] != "validate" {
-		fmt.Fprintln(stderr, "usage: tessera validate --schema schema.json [page.json]")
+	if len(args) == 0 || (args[0] != "validate" && args[0] != "migrate") {
+		fmt.Fprintln(stderr, usage)
 		return 2
 	}
-	flags := flag.NewFlagSet("validate", flag.ContinueOnError)
+	flags := flag.NewFlagSet(args[0], flag.ContinueOnError)
 	flags.SetOutput(stderr)
 	schemaPath := flags.String("schema", "", "path to the schema JSON")
 	if err := flags.Parse(args[1:]); err != nil {
 		return 2
 	}
 	if *schemaPath == "" || flags.NArg() > 1 {
-		fmt.Fprintln(stderr, "usage: tessera validate --schema schema.json [page.json]")
+		fmt.Fprintln(stderr, usage)
 		return 2
 	}
 
@@ -62,16 +68,38 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 		return 2
 	}
 
-	issues := schema.Validate(page)
-	if issues == nil {
-		issues = []core.Issue{}
+	var issues []core.Issue
+	var out []byte
+	if args[0] == "migrate" {
+		var migrated []byte
+		migrated, issues = schema.Migrate(page)
+		out, _ = json.Marshal(struct {
+			Page   json.RawMessage `json:"page"`
+			Issues []core.Issue    `json:"issues"`
+		}{orNull(migrated), orEmpty(issues)})
+	} else {
+		issues = schema.Validate(page)
+		out, _ = json.Marshal(orEmpty(issues))
 	}
-	out, _ := json.Marshal(issues)
 	fmt.Fprintln(stdout, string(out))
 	if len(issues) > 0 {
 		return 1
 	}
 	return 0
+}
+
+func orEmpty(issues []core.Issue) []core.Issue {
+	if issues == nil {
+		return []core.Issue{}
+	}
+	return issues
+}
+
+func orNull(page []byte) json.RawMessage {
+	if page == nil {
+		return json.RawMessage("null")
+	}
+	return page
 }
 
 func readFile(path string) ([]byte, error) {
