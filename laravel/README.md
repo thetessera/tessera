@@ -1,10 +1,10 @@
 # Tessera for Laravel
 
-Checks [Tessera](../README.md) pages before you store them, with the same rules the editor runs in the browser.
+Checks [Tessera](https://github.com/thetessera/tessera) pages before you store them, with the same rules the editor runs in the browser.
 
 ## Install
 
-1. Put the `tessera` command on the server: build it with `make -C core cli`, or download it from the releases.
+1. Put the `tessera` command on the server: download it for your system from the [Tessera releases](https://github.com/thetessera/tessera/releases/latest), or build it from the Tessera repository with `make -C core cli`.
 2. Add the package and publish its config:
 
    ```sh
