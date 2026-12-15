@@ -1,8 +1,6 @@
 package core
 
 import (
-	"bytes"
-	"encoding/json"
 	"fmt"
 )
 
@@ -89,11 +87,12 @@ type LinkRule struct {
 // Unknown keys are rejected, so a misspelled constraint is an error and not
 // a silently missing limit.
 func ParseSchema(data []byte) (*Schema, error) {
-	var schema Schema
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-
-	if err := decoder.Decode(&schema); err != nil {
+	r := newReader(data)
+	schema, err := readSchema(r)
+	if err == nil {
+		err = r.end()
+	}
+	if err != nil {
 		return nil, fmt.Errorf("parse schema: %w", err)
 	}
 
@@ -101,6 +100,162 @@ func ParseSchema(data []byte) (*Schema, error) {
 		return nil, err
 	}
 	return &schema, nil
+}
+
+func readSchema(r *reader) (s Schema, err error) {
+	err = r.object(func(name string) (err error) {
+		switch name {
+		case "tessera":
+			s.Tessera, err = r.integer()
+		case "name":
+			s.Name, err = r.str()
+		case "version":
+			s.Version, err = r.integer()
+		case "limits":
+			s.Limits, err = readLimits(r)
+		case "root":
+			s.Root, err = readBlock(r)
+		case "blocks":
+			s.Blocks, err = readMap(r, readBlock)
+		case "migrations":
+			s.Migrations, err = readList(r, readMigration)
+		default:
+			err = r.unknown(name)
+		}
+		return err
+	})
+	return s, err
+}
+
+func readLimits(r *reader) (l Limits, err error) {
+	err = r.object(func(name string) (err error) {
+		switch name {
+		case "maxBlocks":
+			l.MaxBlocks, err = r.integer()
+		case "maxDepth":
+			l.MaxDepth, err = r.integer()
+		default:
+			err = r.unknown(name)
+		}
+		return err
+	})
+	return l, err
+}
+
+func readBlock(r *reader) (b Block, err error) {
+	err = r.object(func(name string) (err error) {
+		switch name {
+		case "label":
+			b.Label, err = r.str()
+		case "description":
+			b.Description, err = r.str()
+		case "props":
+			b.Props, err = readMap(r, readProp)
+		case "slots":
+			b.Slots, err = readMap(r, readSlot)
+		default:
+			err = r.unknown(name)
+		}
+		return err
+	})
+	return b, err
+}
+
+func readSlot(r *reader) (s Slot, err error) {
+	err = r.object(func(name string) (err error) {
+		switch name {
+		case "min":
+			s.Min, err = r.integer()
+		case "max":
+			s.Max, err = r.intPtr()
+		case "allow":
+			s.Allow, err = readMap(r, readAllowRule)
+		default:
+			err = r.unknown(name)
+		}
+		return err
+	})
+	return s, err
+}
+
+func readAllowRule(r *reader) (a AllowRule, err error) {
+	err = r.object(func(name string) (err error) {
+		switch name {
+		case "min":
+			a.Min, err = r.integer()
+		case "max":
+			a.Max, err = r.intPtr()
+		case "position":
+			a.Position, err = r.str()
+		default:
+			err = r.unknown(name)
+		}
+		return err
+	})
+	return a, err
+}
+
+func readProp(r *reader) (p Prop, err error) {
+	err = r.object(func(name string) (err error) {
+		switch name {
+		case "type":
+			p.Type, err = r.str()
+		case "label":
+			p.Label, err = r.str()
+		case "required":
+			p.Required, err = r.boolean()
+		case "maxLength":
+			p.MaxLength, err = r.intPtr()
+		case "protocols":
+			p.Protocols, err = r.strs()
+		case "hosts":
+			p.Hosts, err = r.strs()
+		case "options":
+			p.Options, err = r.strs()
+		case "default":
+			p.Default, err = r.str()
+		case "fields":
+			p.Fields, err = readMap(r, readProp)
+		case "of":
+			p.Of, err = readPtr(r, readProp)
+		case "minItems":
+			p.MinItems, err = r.integer()
+		case "maxItems":
+			p.MaxItems, err = r.intPtr()
+		case "nodes":
+			p.Nodes, err = r.strs()
+		case "marks":
+			p.Marks, err = r.strs()
+		case "links":
+			p.Links, err = readPtr(r, readLinkRule)
+		default:
+			err = r.unknown(name)
+		}
+		return err
+	})
+	return p, err
+}
+
+func readLinkRule(r *reader) (l LinkRule, err error) {
+	err = r.object(func(name string) (err error) {
+		switch name {
+		case "protocols":
+			l.Protocols, err = r.strs()
+		default:
+			err = r.unknown(name)
+		}
+		return err
+	})
+	return l, err
+}
+
+// readPtr reads an object that may be left out: null gives nil.
+func readPtr[T any](r *reader, read func(*reader) (T, error)) (*T, error) {
+	if isNull, err := r.null(); isNull || err != nil {
+		return nil, err
+	}
+	v, err := read(r)
+	return &v, err
 }
 
 func (s *Schema) check() error {

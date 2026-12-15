@@ -1,5 +1,5 @@
 # Run from the core directory.
-# The browser build needs TinyGo (https://tinygo.org) and Go 1.25 or newer.
+# Needs Go 1.27 or newer; the browser build also needs TinyGo (https://tinygo.org).
 
 .PHONY: test wasm smoke cli
 
