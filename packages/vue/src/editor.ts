@@ -8,7 +8,7 @@ import {
   type Page,
   type Schema,
   type Validator,
-} from '@tessera/core'
+} from '@thetessera/core'
 import { computed, readonly, ref, shallowRef, watch, type ComputedRef, type Ref } from 'vue'
 
 /**

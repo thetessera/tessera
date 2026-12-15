@@ -50,7 +50,7 @@ tessera migrate --schema schema.json page.json   # prints {"page": ..., "issues"
 ```
 
 ```js
-const validator = await createValidator() // from @tessera/core
+const validator = await createValidator() // from @thetessera/core
 const { page, issues } = validator.migrate(schema, oldPage)
 ```
 

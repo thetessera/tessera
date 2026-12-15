@@ -1,4 +1,4 @@
-import type { RichText } from '@tessera/core'
+import type { RichText } from '@thetessera/core'
 import { defineComponent, h, onMounted, ref, watch, type PropType, type VNode } from 'vue'
 
 import { readRichText, writeRichText, type Allowed } from './richtextDom.js'

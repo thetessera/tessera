@@ -1,0 +1,120 @@
+name: Release
+
+# Push a tag like v0.1.0 on main to release everything with that version:
+# the tessera command on the GitHub release, the npm packages and the Laravel package.
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  cli:
+    name: Command line tool
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to create the GitHub release
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: core/go.mod
+
+      # Pure Go, so one Linux machine builds for every system.
+      - name: Build for every system
+        working-directory: core
+        env:
+          CGO_ENABLED: '0'
+        run: |
+          mkdir -p release
+          for target in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64; do
+            os=${target%/*} arch=${target#*/}
+            name=tessera_${GITHUB_REF_NAME}_${os}_${arch}
+            exe=tessera; [ "$os" = windows ] && exe=tessera.exe
+            mkdir -p "build/$name"
+            GOOS=$os GOARCH=$arch go build -trimpath -ldflags="-s -w" -o "build/$name/$exe" ./cmd/tessera
+            cp ../LICENSE "build/$name/"
+            if [ "$os" = windows ]; then
+              (cd build && zip -qr "../release/$name.zip" "$name")
+            else
+              tar -czf "release/$name.tar.gz" -C build "$name"
+            fi
+          done
+          (cd release && sha256sum * > checksums.txt)
+
+      - name: Create the GitHub release
+        working-directory: core
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" release/* --verify-tag --generate-notes
+
+  npm:
+    name: npm packages
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # npm trusted publishing: no token stored in the repository
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      # @thetessera/core bundles the WebAssembly build.
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: '1.27'
+
+      - name: Set up TinyGo
+        uses: acifani/setup-tinygo@v3
+        with:
+          tinygo-version: '0.44.0'
+
+      # Trusted publishing needs npm 11.5 or newer, which comes with Node 24.
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # The repository keeps 0.0.0; the tag decides the published version.
+      - name: Set the version from the tag
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          npm pkg set "version=$version" -w packages/core -w packages/vue
+          npm pkg set "dependencies.@thetessera/core=$version" -w packages/vue
+          for p in core vue; do cp LICENSE "packages/$p/"; done
+
+      - name: Build and test
+        run: npm test -w packages/core -w packages/vue
+
+      - name: Publish
+        run: npm publish -w packages/core -w packages/vue
+
+  laravel:
+    name: Laravel package
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the split needs the whole history
+
+      # Packagist reads composer.json from the root of a repository, so the
+      # laravel/ folder is copied, with its history, to thetessera/laravel.
+      - name: Copy laravel/ to thetessera/laravel
+        env:
+          MIRROR_KEY: ${{ secrets.LARAVEL_MIRROR_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$MIRROR_KEY" > ~/.ssh/mirror && chmod 600 ~/.ssh/mirror
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/mirror -o StrictHostKeyChecking=accept-new"
+          git subtree split --prefix laravel -b mirror
+          git push git@github.com:thetessera/laravel.git mirror:main
+          git push git@github.com:thetessera/laravel.git "mirror:refs/tags/$GITHUB_REF_NAME"

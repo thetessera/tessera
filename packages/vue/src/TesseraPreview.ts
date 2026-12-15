@@ -1,5 +1,5 @@
 import { defineComponent, h, nextTick, ref, watch, type PropType } from 'vue'
-import type { Block } from '@tessera/core'
+import type { Block } from '@thetessera/core'
 import type { Editor } from './editor.js'
 import { TesseraBlocks, type BlockComponents } from './TesseraBlocks.js'
 

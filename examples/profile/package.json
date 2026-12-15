@@ -1,5 +1,5 @@
 {
-  "name": "@tessera/example-profile",
+  "name": "@thetessera/example-profile",
   "version": "0.0.0",
   "private": true,
   "description": "A profile page drawn and checked by Tessera, in the browser",
@@ -9,8 +9,8 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@tessera/core": "0.0.0",
-    "@tessera/vue": "0.0.0",
+    "@thetessera/core": "0.0.0",
+    "@thetessera/vue": "0.0.0",
     "vue": "^3.5.47"
   },
   "devDependencies": {

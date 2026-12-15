@@ -1,5 +1,5 @@
 <script setup>
-import { TesseraRichText } from '@tessera/vue'
+import { TesseraRichText } from '@thetessera/vue'
 
 defineProps({ heading: String, body: Array })
 </script>
