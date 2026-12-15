@@ -10,6 +10,7 @@ declare global {
   var Go: new () => GoRuntime
   // Set by core/cmd/wasm/main.go when the Go program starts.
   var tesseraValidate: ((schema: string, page: string) => string) | undefined
+  var tesseraMigrate: ((schema: string, page: string) => string) | undefined
 }
 
 export {}

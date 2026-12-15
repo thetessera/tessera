@@ -49,6 +49,11 @@ The steps are `renameProp`, `removeProp`, `setDefault` (only where the prop is m
 tessera migrate --schema schema.json page.json   # prints {"page": ..., "issues": [...]}
 ```
 
+```js
+const validator = await createValidator() // from @tessera/core
+const { page, issues } = validator.migrate(schema, oldPage)
+```
+
 The migrated page is checked right away; `page` is null when the page cannot be migrated.
 
 ## License

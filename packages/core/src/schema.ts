@@ -7,7 +7,23 @@ export interface Schema {
   limits?: { maxBlocks?: number; maxDepth?: number }
   root: { slots: Record<string, SlotDef> }
   blocks: Record<string, BlockDef>
+  /** How to bring pages of older versions up to this one: one migration per version. */
+  migrations?: Migration[]
 }
+
+/** Turns a page of version `from` into version `from + 1`. */
+export interface Migration {
+  from: number
+  steps: MigrationStep[]
+}
+
+/** One change, applied to every block of type `block`, nested ones too. */
+export type MigrationStep =
+  | { op: 'renameProp'; block: string; from: string; to: string }
+  | { op: 'removeProp'; block: string; prop: string }
+  | { op: 'setDefault'; block: string; prop: string; value: unknown }
+  | { op: 'renameBlock'; block: string; to: string }
+  | { op: 'removeBlock'; block: string }
 
 /** One block type: what the editor calls it, its props and its slots for child blocks. */
 export interface BlockDef {
