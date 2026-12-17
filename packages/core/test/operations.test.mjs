@@ -10,6 +10,8 @@ const example = new URL('../../../examples/profile/', import.meta.url)
 const page = JSON.parse(await readFile(new URL('page.json', example), 'utf8'))
 const schema = await readFile(new URL('schema.json', example), 'utf8')
 const validator = await createValidator()
+// The same cases run in Go (core/apply_test.go), so both languages change pages alike.
+const cases = JSON.parse(await readFile(new URL('../../../core/testdata/operations.json', import.meta.url), 'utf8'))
 
 const ids = (list) => list.map((block) => block.id)
 const content = (page) => page.root.slots.content
@@ -95,3 +97,10 @@ test('pathOf gives the path issues use for a block', async () => {
   assert.equal(pathOf(page, 'k7f3m2q9'), 'root.slots.content[0]')
   assert.equal(pathOf(page, 'nope'), undefined)
 })
+
+for (const c of cases) {
+  test(`shared: ${c.name}`, () => {
+    if (c.expect.error) assert.throws(() => apply(c.page, c.operation), { name: 'OperationError', message: c.expect.error })
+    else assert.deepEqual(apply(c.page, c.operation), c.expect.page)
+  })
+}
