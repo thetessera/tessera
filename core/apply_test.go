@@ -108,3 +108,29 @@ func TestReadOperationRejects(t *testing.T) {
 		}
 	}
 }
+
+// Go maps are shared, not copied: changing the result must not reach the page passed in.
+func TestApplyDoesNotChangeTheInput(t *testing.T) {
+	data, err := os.ReadFile("../examples/profile/page.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := parsePage(data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	before, _ := writePage(p)
+
+	got, err := Apply(p, Operation{Op: "update", ID: "k7f3m2q9", Props: map[string]any{"name": "Aruzhan B."}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	got.Root.Slots["content"][0].Props["avatar"].(map[string]any)["alt"] = "changed in the result"
+	if _, err := Apply(p, Operation{Op: "remove", ID: "c4d9t6w3"}); err != nil {
+		t.Fatal(err)
+	}
+
+	if after, _ := writePage(p); string(after) != string(before) {
+		t.Errorf("the page passed in changed:\n%s", after)
+	}
+}
