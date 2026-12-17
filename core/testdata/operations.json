@@ -1,0 +1,1816 @@
+[
+  {
+    "name": "insert at the start of a root slot",
+    "page": {
+      "tessera": 1,
+      "schema": "t",
+      "schemaVersion": 1,
+      "root": {
+        "slots": {
+          "content": [
+            {
+              "id": "a1",
+              "type": "text",
+              "props": {
+                "title": "A"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "columns",
+              "slots": {
+                "left": [
+                  {
+                    "id": "c3",
+                    "type": "text",
+                    "props": {
+                      "title": "C"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d4",
+              "type": "text",
+              "props": {
+                "title": "D",
+                "note": "n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "operation": {
+      "op": "insert",
+      "to": {
+        "slot": "content"
+      },
+      "index": 0,
+      "block": {
+        "id": "n1",
+        "type": "text"
+      }
+    },
+    "expect": {
+      "page": {
+        "tessera": 1,
+        "schema": "t",
+        "schemaVersion": 1,
+        "root": {
+          "slots": {
+            "content": [
+              {
+                "id": "n1",
+                "type": "text"
+              },
+              {
+                "id": "a1",
+                "type": "text",
+                "props": {
+                  "title": "A"
+                }
+              },
+              {
+                "id": "b2",
+                "type": "columns",
+                "slots": {
+                  "left": [
+                    {
+                      "id": "c3",
+                      "type": "text",
+                      "props": {
+                        "title": "C"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "d4",
+                "type": "text",
+                "props": {
+                  "title": "D",
+                  "note": "n"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "insert at the end",
+    "page": {
+      "tessera": 1,
+      "schema": "t",
+      "schemaVersion": 1,
+      "root": {
+        "slots": {
+          "content": [
+            {
+              "id": "a1",
+              "type": "text",
+              "props": {
+                "title": "A"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "columns",
+              "slots": {
+                "left": [
+                  {
+                    "id": "c3",
+                    "type": "text",
+                    "props": {
+                      "title": "C"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d4",
+              "type": "text",
+              "props": {
+                "title": "D",
+                "note": "n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "operation": {
+      "op": "insert",
+      "to": {
+        "slot": "content"
+      },
+      "index": 3,
+      "block": {
+        "id": "n1",
+        "type": "text"
+      }
+    },
+    "expect": {
+      "page": {
+        "tessera": 1,
+        "schema": "t",
+        "schemaVersion": 1,
+        "root": {
+          "slots": {
+            "content": [
+              {
+                "id": "a1",
+                "type": "text",
+                "props": {
+                  "title": "A"
+                }
+              },
+              {
+                "id": "b2",
+                "type": "columns",
+                "slots": {
+                  "left": [
+                    {
+                      "id": "c3",
+                      "type": "text",
+                      "props": {
+                        "title": "C"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "d4",
+                "type": "text",
+                "props": {
+                  "title": "D",
+                  "note": "n"
+                }
+              },
+              {
+                "id": "n1",
+                "type": "text"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "insert into a block slot",
+    "page": {
+      "tessera": 1,
+      "schema": "t",
+      "schemaVersion": 1,
+      "root": {
+        "slots": {
+          "content": [
+            {
+              "id": "a1",
+              "type": "text",
+              "props": {
+                "title": "A"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "columns",
+              "slots": {
+                "left": [
+                  {
+                    "id": "c3",
+                    "type": "text",
+                    "props": {
+                      "title": "C"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d4",
+              "type": "text",
+              "props": {
+                "title": "D",
+                "note": "n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "operation": {
+      "op": "insert",
+      "to": {
+        "parent": "b2",
+        "slot": "left"
+      },
+      "index": 1,
+      "block": {
+        "id": "n1",
+        "type": "text"
+      }
+    },
+    "expect": {
+      "page": {
+        "tessera": 1,
+        "schema": "t",
+        "schemaVersion": 1,
+        "root": {
+          "slots": {
+            "content": [
+              {
+                "id": "a1",
+                "type": "text",
+                "props": {
+                  "title": "A"
+                }
+              },
+              {
+                "id": "b2",
+                "type": "columns",
+                "slots": {
+                  "left": [
+                    {
+                      "id": "c3",
+                      "type": "text",
+                      "props": {
+                        "title": "C"
+                      }
+                    },
+                    {
+                      "id": "n1",
+                      "type": "text"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "d4",
+                "type": "text",
+                "props": {
+                  "title": "D",
+                  "note": "n"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "insert into a new slot of a block",
+    "page": {
+      "tessera": 1,
+      "schema": "t",
+      "schemaVersion": 1,
+      "root": {
+        "slots": {
+          "content": [
+            {
+              "id": "a1",
+              "type": "text",
+              "props": {
+                "title": "A"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "columns",
+              "slots": {
+                "left": [
+                  {
+                    "id": "c3",
+                    "type": "text",
+                    "props": {
+                      "title": "C"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d4",
+              "type": "text",
+              "props": {
+                "title": "D",
+                "note": "n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "operation": {
+      "op": "insert",
+      "to": {
+        "parent": "b2",
+        "slot": "right"
+      },
+      "index": 0,
+      "block": {
+        "id": "n1",
+        "type": "text"
+      }
+    },
+    "expect": {
+      "page": {
+        "tessera": 1,
+        "schema": "t",
+        "schemaVersion": 1,
+        "root": {
+          "slots": {
+            "content": [
+              {
+                "id": "a1",
+                "type": "text",
+                "props": {
+                  "title": "A"
+                }
+              },
+              {
+                "id": "b2",
+                "type": "columns",
+                "slots": {
+                  "left": [
+                    {
+                      "id": "c3",
+                      "type": "text",
+                      "props": {
+                        "title": "C"
+                      }
+                    }
+                  ],
+                  "right": [
+                    {
+                      "id": "n1",
+                      "type": "text"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "d4",
+                "type": "text",
+                "props": {
+                  "title": "D",
+                  "note": "n"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "insert into a block without slots",
+    "page": {
+      "tessera": 1,
+      "schema": "t",
+      "schemaVersion": 1,
+      "root": {
+        "slots": {
+          "content": [
+            {
+              "id": "a1",
+              "type": "text",
+              "props": {
+                "title": "A"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "columns",
+              "slots": {
+                "left": [
+                  {
+                    "id": "c3",
+                    "type": "text",
+                    "props": {
+                      "title": "C"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d4",
+              "type": "text",
+              "props": {
+                "title": "D",
+                "note": "n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "operation": {
+      "op": "insert",
+      "to": {
+        "parent": "a1",
+        "slot": "inner"
+      },
+      "index": 0,
+      "block": {
+        "id": "n1",
+        "type": "text"
+      }
+    },
+    "expect": {
+      "page": {
+        "tessera": 1,
+        "schema": "t",
+        "schemaVersion": 1,
+        "root": {
+          "slots": {
+            "content": [
+              {
+                "id": "a1",
+                "type": "text",
+                "props": {
+                  "title": "A"
+                },
+                "slots": {
+                  "inner": [
+                    {
+                      "id": "n1",
+                      "type": "text"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "b2",
+                "type": "columns",
+                "slots": {
+                  "left": [
+                    {
+                      "id": "c3",
+                      "type": "text",
+                      "props": {
+                        "title": "C"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "d4",
+                "type": "text",
+                "props": {
+                  "title": "D",
+                  "note": "n"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "insert into a new root slot",
+    "page": {
+      "tessera": 1,
+      "schema": "t",
+      "schemaVersion": 1,
+      "root": {
+        "slots": {
+          "content": [
+            {
+              "id": "a1",
+              "type": "text",
+              "props": {
+                "title": "A"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "columns",
+              "slots": {
+                "left": [
+                  {
+                    "id": "c3",
+                    "type": "text",
+                    "props": {
+                      "title": "C"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d4",
+              "type": "text",
+              "props": {
+                "title": "D",
+                "note": "n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "operation": {
+      "op": "insert",
+      "to": {
+        "slot": "footer"
+      },
+      "index": 0,
+      "block": {
+        "id": "n1",
+        "type": "text"
+      }
+    },
+    "expect": {
+      "page": {
+        "tessera": 1,
+        "schema": "t",
+        "schemaVersion": 1,
+        "root": {
+          "slots": {
+            "content": [
+              {
+                "id": "a1",
+                "type": "text",
+                "props": {
+                  "title": "A"
+                }
+              },
+              {
+                "id": "b2",
+                "type": "columns",
+                "slots": {
+                  "left": [
+                    {
+                      "id": "c3",
+                      "type": "text",
+                      "props": {
+                        "title": "C"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "d4",
+                "type": "text",
+                "props": {
+                  "title": "D",
+                  "note": "n"
+                }
+              }
+            ],
+            "footer": [
+              {
+                "id": "n1",
+                "type": "text"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "insert a duplicate id",
+    "page": {
+      "tessera": 1,
+      "schema": "t",
+      "schemaVersion": 1,
+      "root": {
+        "slots": {
+          "content": [
+            {
+              "id": "a1",
+              "type": "text",
+              "props": {
+                "title": "A"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "columns",
+              "slots": {
+                "left": [
+                  {
+                    "id": "c3",
+                    "type": "text",
+                    "props": {
+                      "title": "C"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d4",
+              "type": "text",
+              "props": {
+                "title": "D",
+                "note": "n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "operation": {
+      "op": "insert",
+      "to": {
+        "slot": "content"
+      },
+      "index": 0,
+      "block": {
+        "id": "c3",
+        "type": "text"
+      }
+    },
+    "expect": {
+      "error": "block c3 already exists"
+    }
+  },
+  {
+    "name": "insert at -1",
+    "page": {
+      "tessera": 1,
+      "schema": "t",
+      "schemaVersion": 1,
+      "root": {
+        "slots": {
+          "content": [
+            {
+              "id": "a1",
+              "type": "text",
+              "props": {
+                "title": "A"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "columns",
+              "slots": {
+                "left": [
+                  {
+                    "id": "c3",
+                    "type": "text",
+                    "props": {
+                      "title": "C"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d4",
+              "type": "text",
+              "props": {
+                "title": "D",
+                "note": "n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "operation": {
+      "op": "insert",
+      "to": {
+        "slot": "content"
+      },
+      "index": -1,
+      "block": {
+        "id": "n1",
+        "type": "text"
+      }
+    },
+    "expect": {
+      "error": "position -1 is outside 0..3"
+    }
+  },
+  {
+    "name": "insert past the end",
+    "page": {
+      "tessera": 1,
+      "schema": "t",
+      "schemaVersion": 1,
+      "root": {
+        "slots": {
+          "content": [
+            {
+              "id": "a1",
+              "type": "text",
+              "props": {
+                "title": "A"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "columns",
+              "slots": {
+                "left": [
+                  {
+                    "id": "c3",
+                    "type": "text",
+                    "props": {
+                      "title": "C"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d4",
+              "type": "text",
+              "props": {
+                "title": "D",
+                "note": "n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "operation": {
+      "op": "insert",
+      "to": {
+        "slot": "content"
+      },
+      "index": 4,
+      "block": {
+        "id": "n1",
+        "type": "text"
+      }
+    },
+    "expect": {
+      "error": "position 4 is outside 0..3"
+    }
+  },
+  {
+    "name": "insert into a missing parent",
+    "page": {
+      "tessera": 1,
+      "schema": "t",
+      "schemaVersion": 1,
+      "root": {
+        "slots": {
+          "content": [
+            {
+              "id": "a1",
+              "type": "text",
+              "props": {
+                "title": "A"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "columns",
+              "slots": {
+                "left": [
+                  {
+                    "id": "c3",
+                    "type": "text",
+                    "props": {
+                      "title": "C"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d4",
+              "type": "text",
+              "props": {
+                "title": "D",
+                "note": "n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "operation": {
+      "op": "insert",
+      "to": {
+        "parent": "nope",
+        "slot": "left"
+      },
+      "index": 0,
+      "block": {
+        "id": "n1",
+        "type": "text"
+      }
+    },
+    "expect": {
+      "error": "no block nope"
+    }
+  },
+  {
+    "name": "remove a block with children",
+    "page": {
+      "tessera": 1,
+      "schema": "t",
+      "schemaVersion": 1,
+      "root": {
+        "slots": {
+          "content": [
+            {
+              "id": "a1",
+              "type": "text",
+              "props": {
+                "title": "A"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "columns",
+              "slots": {
+                "left": [
+                  {
+                    "id": "c3",
+                    "type": "text",
+                    "props": {
+                      "title": "C"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d4",
+              "type": "text",
+              "props": {
+                "title": "D",
+                "note": "n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "operation": {
+      "op": "remove",
+      "id": "b2"
+    },
+    "expect": {
+      "page": {
+        "tessera": 1,
+        "schema": "t",
+        "schemaVersion": 1,
+        "root": {
+          "slots": {
+            "content": [
+              {
+                "id": "a1",
+                "type": "text",
+                "props": {
+                  "title": "A"
+                }
+              },
+              {
+                "id": "d4",
+                "type": "text",
+                "props": {
+                  "title": "D",
+                  "note": "n"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "remove a nested block",
+    "page": {
+      "tessera": 1,
+      "schema": "t",
+      "schemaVersion": 1,
+      "root": {
+        "slots": {
+          "content": [
+            {
+              "id": "a1",
+              "type": "text",
+              "props": {
+                "title": "A"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "columns",
+              "slots": {
+                "left": [
+                  {
+                    "id": "c3",
+                    "type": "text",
+                    "props": {
+                      "title": "C"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d4",
+              "type": "text",
+              "props": {
+                "title": "D",
+                "note": "n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "operation": {
+      "op": "remove",
+      "id": "c3"
+    },
+    "expect": {
+      "page": {
+        "tessera": 1,
+        "schema": "t",
+        "schemaVersion": 1,
+        "root": {
+          "slots": {
+            "content": [
+              {
+                "id": "a1",
+                "type": "text",
+                "props": {
+                  "title": "A"
+                }
+              },
+              {
+                "id": "b2",
+                "type": "columns",
+                "slots": {
+                  "left": []
+                }
+              },
+              {
+                "id": "d4",
+                "type": "text",
+                "props": {
+                  "title": "D",
+                  "note": "n"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "remove a missing block",
+    "page": {
+      "tessera": 1,
+      "schema": "t",
+      "schemaVersion": 1,
+      "root": {
+        "slots": {
+          "content": [
+            {
+              "id": "a1",
+              "type": "text",
+              "props": {
+                "title": "A"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "columns",
+              "slots": {
+                "left": [
+                  {
+                    "id": "c3",
+                    "type": "text",
+                    "props": {
+                      "title": "C"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d4",
+              "type": "text",
+              "props": {
+                "title": "D",
+                "note": "n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "operation": {
+      "op": "remove",
+      "id": "nope"
+    },
+    "expect": {
+      "error": "no block nope"
+    }
+  },
+  {
+    "name": "move between slots",
+    "page": {
+      "tessera": 1,
+      "schema": "t",
+      "schemaVersion": 1,
+      "root": {
+        "slots": {
+          "content": [
+            {
+              "id": "a1",
+              "type": "text",
+              "props": {
+                "title": "A"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "columns",
+              "slots": {
+                "left": [
+                  {
+                    "id": "c3",
+                    "type": "text",
+                    "props": {
+                      "title": "C"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d4",
+              "type": "text",
+              "props": {
+                "title": "D",
+                "note": "n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "operation": {
+      "op": "move",
+      "id": "c3",
+      "to": {
+        "slot": "content"
+      },
+      "index": 0
+    },
+    "expect": {
+      "page": {
+        "tessera": 1,
+        "schema": "t",
+        "schemaVersion": 1,
+        "root": {
+          "slots": {
+            "content": [
+              {
+                "id": "c3",
+                "type": "text",
+                "props": {
+                  "title": "C"
+                }
+              },
+              {
+                "id": "a1",
+                "type": "text",
+                "props": {
+                  "title": "A"
+                }
+              },
+              {
+                "id": "b2",
+                "type": "columns",
+                "slots": {
+                  "left": []
+                }
+              },
+              {
+                "id": "d4",
+                "type": "text",
+                "props": {
+                  "title": "D",
+                  "note": "n"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "move inside the same list counts after taking out",
+    "page": {
+      "tessera": 1,
+      "schema": "t",
+      "schemaVersion": 1,
+      "root": {
+        "slots": {
+          "content": [
+            {
+              "id": "a1",
+              "type": "text",
+              "props": {
+                "title": "A"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "columns",
+              "slots": {
+                "left": [
+                  {
+                    "id": "c3",
+                    "type": "text",
+                    "props": {
+                      "title": "C"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d4",
+              "type": "text",
+              "props": {
+                "title": "D",
+                "note": "n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "operation": {
+      "op": "move",
+      "id": "a1",
+      "to": {
+        "slot": "content"
+      },
+      "index": 2
+    },
+    "expect": {
+      "page": {
+        "tessera": 1,
+        "schema": "t",
+        "schemaVersion": 1,
+        "root": {
+          "slots": {
+            "content": [
+              {
+                "id": "b2",
+                "type": "columns",
+                "slots": {
+                  "left": [
+                    {
+                      "id": "c3",
+                      "type": "text",
+                      "props": {
+                        "title": "C"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "d4",
+                "type": "text",
+                "props": {
+                  "title": "D",
+                  "note": "n"
+                }
+              },
+              {
+                "id": "a1",
+                "type": "text",
+                "props": {
+                  "title": "A"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "move into itself",
+    "page": {
+      "tessera": 1,
+      "schema": "t",
+      "schemaVersion": 1,
+      "root": {
+        "slots": {
+          "content": [
+            {
+              "id": "a1",
+              "type": "text",
+              "props": {
+                "title": "A"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "columns",
+              "slots": {
+                "left": [
+                  {
+                    "id": "c3",
+                    "type": "text",
+                    "props": {
+                      "title": "C"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d4",
+              "type": "text",
+              "props": {
+                "title": "D",
+                "note": "n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "operation": {
+      "op": "move",
+      "id": "b2",
+      "to": {
+        "parent": "b2",
+        "slot": "left"
+      },
+      "index": 0
+    },
+    "expect": {
+      "error": "block b2 cannot move inside itself"
+    }
+  },
+  {
+    "name": "move into own descendant",
+    "page": {
+      "tessera": 1,
+      "schema": "t",
+      "schemaVersion": 1,
+      "root": {
+        "slots": {
+          "content": [
+            {
+              "id": "a1",
+              "type": "text",
+              "props": {
+                "title": "A"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "columns",
+              "slots": {
+                "left": [
+                  {
+                    "id": "c3",
+                    "type": "text",
+                    "props": {
+                      "title": "C"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d4",
+              "type": "text",
+              "props": {
+                "title": "D",
+                "note": "n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "operation": {
+      "op": "move",
+      "id": "b2",
+      "to": {
+        "parent": "c3",
+        "slot": "inner"
+      },
+      "index": 0
+    },
+    "expect": {
+      "error": "block b2 cannot move inside itself"
+    }
+  },
+  {
+    "name": "move a missing block",
+    "page": {
+      "tessera": 1,
+      "schema": "t",
+      "schemaVersion": 1,
+      "root": {
+        "slots": {
+          "content": [
+            {
+              "id": "a1",
+              "type": "text",
+              "props": {
+                "title": "A"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "columns",
+              "slots": {
+                "left": [
+                  {
+                    "id": "c3",
+                    "type": "text",
+                    "props": {
+                      "title": "C"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d4",
+              "type": "text",
+              "props": {
+                "title": "D",
+                "note": "n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "operation": {
+      "op": "move",
+      "id": "nope",
+      "to": {
+        "slot": "content"
+      },
+      "index": 0
+    },
+    "expect": {
+      "error": "no block nope"
+    }
+  },
+  {
+    "name": "move past the end",
+    "page": {
+      "tessera": 1,
+      "schema": "t",
+      "schemaVersion": 1,
+      "root": {
+        "slots": {
+          "content": [
+            {
+              "id": "a1",
+              "type": "text",
+              "props": {
+                "title": "A"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "columns",
+              "slots": {
+                "left": [
+                  {
+                    "id": "c3",
+                    "type": "text",
+                    "props": {
+                      "title": "C"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d4",
+              "type": "text",
+              "props": {
+                "title": "D",
+                "note": "n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "operation": {
+      "op": "move",
+      "id": "a1",
+      "to": {
+        "slot": "content"
+      },
+      "index": 3
+    },
+    "expect": {
+      "error": "position 3 is outside 0..2"
+    }
+  },
+  {
+    "name": "update changes and adds props",
+    "page": {
+      "tessera": 1,
+      "schema": "t",
+      "schemaVersion": 1,
+      "root": {
+        "slots": {
+          "content": [
+            {
+              "id": "a1",
+              "type": "text",
+              "props": {
+                "title": "A"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "columns",
+              "slots": {
+                "left": [
+                  {
+                    "id": "c3",
+                    "type": "text",
+                    "props": {
+                      "title": "C"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d4",
+              "type": "text",
+              "props": {
+                "title": "D",
+                "note": "n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "operation": {
+      "op": "update",
+      "id": "d4",
+      "props": {
+        "title": "D2",
+        "extra": "e"
+      }
+    },
+    "expect": {
+      "page": {
+        "tessera": 1,
+        "schema": "t",
+        "schemaVersion": 1,
+        "root": {
+          "slots": {
+            "content": [
+              {
+                "id": "a1",
+                "type": "text",
+                "props": {
+                  "title": "A"
+                }
+              },
+              {
+                "id": "b2",
+                "type": "columns",
+                "slots": {
+                  "left": [
+                    {
+                      "id": "c3",
+                      "type": "text",
+                      "props": {
+                        "title": "C"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "d4",
+                "type": "text",
+                "props": {
+                  "title": "D2",
+                  "note": "n",
+                  "extra": "e"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "update with null removes a prop",
+    "page": {
+      "tessera": 1,
+      "schema": "t",
+      "schemaVersion": 1,
+      "root": {
+        "slots": {
+          "content": [
+            {
+              "id": "a1",
+              "type": "text",
+              "props": {
+                "title": "A"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "columns",
+              "slots": {
+                "left": [
+                  {
+                    "id": "c3",
+                    "type": "text",
+                    "props": {
+                      "title": "C"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d4",
+              "type": "text",
+              "props": {
+                "title": "D",
+                "note": "n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "operation": {
+      "op": "update",
+      "id": "d4",
+      "props": {
+        "note": null
+      }
+    },
+    "expect": {
+      "page": {
+        "tessera": 1,
+        "schema": "t",
+        "schemaVersion": 1,
+        "root": {
+          "slots": {
+            "content": [
+              {
+                "id": "a1",
+                "type": "text",
+                "props": {
+                  "title": "A"
+                }
+              },
+              {
+                "id": "b2",
+                "type": "columns",
+                "slots": {
+                  "left": [
+                    {
+                      "id": "c3",
+                      "type": "text",
+                      "props": {
+                        "title": "C"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "d4",
+                "type": "text",
+                "props": {
+                  "title": "D"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "update a nested block",
+    "page": {
+      "tessera": 1,
+      "schema": "t",
+      "schemaVersion": 1,
+      "root": {
+        "slots": {
+          "content": [
+            {
+              "id": "a1",
+              "type": "text",
+              "props": {
+                "title": "A"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "columns",
+              "slots": {
+                "left": [
+                  {
+                    "id": "c3",
+                    "type": "text",
+                    "props": {
+                      "title": "C"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d4",
+              "type": "text",
+              "props": {
+                "title": "D",
+                "note": "n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "operation": {
+      "op": "update",
+      "id": "c3",
+      "props": {
+        "title": "C2"
+      }
+    },
+    "expect": {
+      "page": {
+        "tessera": 1,
+        "schema": "t",
+        "schemaVersion": 1,
+        "root": {
+          "slots": {
+            "content": [
+              {
+                "id": "a1",
+                "type": "text",
+                "props": {
+                  "title": "A"
+                }
+              },
+              {
+                "id": "b2",
+                "type": "columns",
+                "slots": {
+                  "left": [
+                    {
+                      "id": "c3",
+                      "type": "text",
+                      "props": {
+                        "title": "C2"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "d4",
+                "type": "text",
+                "props": {
+                  "title": "D",
+                  "note": "n"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "update a missing block",
+    "page": {
+      "tessera": 1,
+      "schema": "t",
+      "schemaVersion": 1,
+      "root": {
+        "slots": {
+          "content": [
+            {
+              "id": "a1",
+              "type": "text",
+              "props": {
+                "title": "A"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "columns",
+              "slots": {
+                "left": [
+                  {
+                    "id": "c3",
+                    "type": "text",
+                    "props": {
+                      "title": "C"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d4",
+              "type": "text",
+              "props": {
+                "title": "D",
+                "note": "n"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "operation": {
+      "op": "update",
+      "id": "nope",
+      "props": {
+        "title": "x"
+      }
+    },
+    "expect": {
+      "error": "no block nope"
+    }
+  }
+]

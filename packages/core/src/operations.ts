@@ -20,7 +20,7 @@ export type Operation =
   | { op: 'remove'; id: string }
   /** Put an existing block somewhere else. index counts after the block is taken out. */
   | { op: 'move'; id: string; to: SlotRef; index: number }
-  /** Change some props of a block. A prop set to undefined is removed. */
+  /** Change some props of a block. A prop set to null or undefined is removed (JSON has no undefined). */
   | { op: 'update'; id: string; props: Record<string, unknown> }
 
 /** The operation does not fit the page: an id that is not there, a position out of range. */
@@ -56,7 +56,7 @@ export function apply(page: Page, operation: Operation): Page {
       const block = list[index]!
       const props = { ...block.props }
       for (const [name, value] of Object.entries(operation.props)) {
-        if (value === undefined) delete props[name]
+        if (value === undefined || value === null) delete props[name]
         else props[name] = structuredClone(value)
       }
       block.props = props
